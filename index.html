@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Super Bug Zaper</title>
+</head>
+<body>
+    <canvas id="webgl" width="500" height="500"></canvas>
+    <div id="game_points">Game gains:</div>
+<div id="player_points">Player gains:</div>
+<div id="win_lose"></div>
+
+    <script id="vshader" type="x-shader/x-vertex">
+        attribute vec4 a_Position;
+        void main(){
+            gl_Position = a_Position;
+            gl_PointSize = 5.0;
+        }
+    </script>
+    <script id="fshader" type="x-shader/x-fragment">
+        precision mediump float;
+        uniform vec4 u_Color;
+        void main(){
+            gl_FragColor = u_Color;
+        }
+
+    </script>
+    <script src="lib/cuon-utils.js"></script>
+    <script src="lib/cuon-matrix.js"></script>
+    <script src="lib/webgl-utils.js"></script>
+    <script src="lib/MV.js"></script>
+    <script src="lib/initShaders.js"></script>
+    <script src="lib/webgl-debug.js"></script>
+
+    <script src="createCircleDisk.js" type="module" ></script>
+    <script src="createBacteria.js" type="module"></script>
+    <script src="main.js" type ="module"></script>
+</body>
+</html>
